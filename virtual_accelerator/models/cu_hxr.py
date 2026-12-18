@@ -3,8 +3,6 @@ import os
 
 from lume.staged_model import StagedModel
 
-from virtual_accelerator.models.staged import SelectiveStagedModel
-
 IMPACT_GROUP_PV_MAPPING = {
     "group:L0A_phase": {"pv": "ACCL:IN20:300:L0A_PDES", "element": "L0A_entrance"},
     "group:L0B_phase": {"pv": "ACCL:IN20:400:L0B_PDES", "element": "L0B_entrance"},
@@ -262,8 +260,7 @@ def get_fast_cu_hxr_s2e_model(
     Returns
     -------
     StagedModel
-        Injector surrogate, Bmad and FEL surrogate stages, in that order, as a
-        `SelectiveStagedModel` so a set() only re-runs the stages it touches.
+        Injector surrogate, Bmad and FEL surrogate stages, in that order.
     """
     from virtual_accelerator.surrogates.fel_genesis import FELGenesisSurrogate
 
@@ -279,9 +276,7 @@ def get_fast_cu_hxr_s2e_model(
     )
     fel_model = FELGenesisSurrogate()
 
-    staged_model = SelectiveStagedModel(
-        [injector_surrogate, cu_hxr_bmad_model, fel_model]
-    )
+    staged_model = StagedModel([injector_surrogate, cu_hxr_bmad_model, fel_model])
     if matched_quads:
         _set_stage_defaults(staged_model, matched_quads)
     return staged_model
@@ -348,8 +343,7 @@ def get_cu_hxr_s2e_model(
     Returns
     -------
     StagedModel
-        Impact-T, Bmad and FEL surrogate stages, in that order, as a
-        `SelectiveStagedModel` so a set() only re-runs the stages it touches.
+        Impact-T, Bmad and FEL surrogate stages, in that order.
     """
     from virtual_accelerator.surrogates.fel_genesis import FELGenesisSurrogate
 
@@ -374,7 +368,7 @@ def get_cu_hxr_s2e_model(
     )
     fel_model = FELGenesisSurrogate()
 
-    staged_model = SelectiveStagedModel([impact_model, cu_hxr_bmad_model, fel_model])
+    staged_model = StagedModel([impact_model, cu_hxr_bmad_model, fel_model])
     if matched_quads:
         _set_stage_defaults(staged_model, matched_quads)
     return staged_model
